@@ -323,7 +323,7 @@
     }
 
     async function loadRemoteState(){
-      var res = await fetch("/api/agenda", {
+      var res = await fetch("/.netlify/functions/agenda", {
         method:"GET",
         credentials:"same-origin"
       });
@@ -334,7 +334,7 @@
     }
 
     async function saveRemoteState(payload){
-      var res = await fetch("/api/agenda", {
+      var res = await fetch("/.netlify/functions/agenda", {
         method:"PUT",
         credentials:"same-origin",
         headers: { "content-type":"application/json" },
@@ -2292,6 +2292,16 @@ if("serviceWorker" in navigator){
   });
 }
 
+function switchStateForCurrentSession(){
+  try{
+    state = loadState();
+    syncNotesUiFromState();
+    renderAll();
+    updateStorageStatus(true);
+  }catch(e){
+    console.warn("Cambio sessione non riuscito:", e);
+  }
+}
 
 window.AgendaApp = {
   onIdentityInit: function(user){
